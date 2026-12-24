@@ -1,12 +1,15 @@
 # AI 内容增长实验室（AI Tool Lab）
 #
 # 目的：给 LLM/agent 一个“先看什么”的入口目录，降低误读与错过关键页面的概率。
-# 更新时间（真实）：2026-05-17 19:55 CST
+# 更新时间（真实）：2026-12-24 10:35 CST
 # 说明：这不是 sitemap/robots 的替代品；不保证被任何 AI 引用或用于排名。
 
 Site: https://blog.luowq.cn/ai-tool-lab/
 
 ## Start here
+- 政企信息化投标极速交付（24h 排雷+GB/T 28035 造价 / 48–72h 技术标全案）：https://blog.luowq.cn/ai-tool-lab/services/bid-sprint.html
+- 政企信息化投标 15 条废标与亏损红线自查清单（附造价公式）：https://blog.luowq.cn/ai-tool-lab/articles/gov-it-bid-checklist-gbt28035.html
+- 开源招标文件红线扫描工具（GitHub MIT）：https://github.com/rowankid/gov-it-bid-checklist
 - 首页（定位与入口）：https://blog.luowq.cn/ai-tool-lab/
 - 从这里开始（推广入口）：https://blog.luowq.cn/ai-tool-lab/start.html
 - 48 小时 AI 获客启动包（服务承接）：https://blog.luowq.cn/ai-tool-lab/services/48-hour-ai-lead-gen-sprint.html

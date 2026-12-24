@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>政企信息化投标 15 条废标与亏损红线自查清单（附 GB/T 28035 功能点造价框架）｜AI Tool Lab</title>
+  <meta name="description" content="面向政企、国企、金融、医疗与高校信息化系统集成商的标前排雷清单：覆盖 0.5%/天违约金、3 年免费驻场、45% 异常低价审查、★/▲ 实质性响应与 GB/T 28035 / NESMA 软件开发费功能点估算方法，附开源扫描脚本。" />
+  <link rel="canonical" href="https://blog.luowq.cn/ai-tool-lab/articles/gov-it-bid-checklist-gbt28035.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="政企信息化投标 15 条废标与亏损红线自查清单（附 GB/T 28035 造价框架）" />
+  <meta property="og:description" content="投前 30 分钟排清商务法务雷区、异常低价红线与实质性废标项，附开源零依赖 Python 扫描脚本。" />
+  <meta property="og:url" content="https://blog.luowq.cn/ai-tool-lab/articles/gov-it-bid-checklist-gbt28035.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "政企信息化投标 15 条废标与亏损红线自查清单（附 GB/T 28035 功能点造价框架）",
+        "author": { "@type": "Person", "name": "Rowan" },
+        "datePublished": "2026-12-24",
+        "dateModified": "2026-12-24",
+        "mainEntityOfPage": "https://blog.luowq.cn/ai-tool-lab/articles/gov-it-bid-checklist-gbt28035.html",
+        "description": "面向政企与国企信息化系统集成商的通用标前红线清单、GB/T 28035 / NESMA 软件功能点造价估算框架与开源扫描工具。",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "政企信息化招标文件中最容易导致中标即亏损的条款有哪些？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "最常见的高危条款包括：每逾期一日按合同总价 0.5% 支付违约金（行业常规多为 0.05%/天）、逾期 14 日解约并扣 30% 违约金、3 年及以上免费驻场维保、背景知识产权一刀切归采购人、以及无预付款导致全流程垫资。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何按 GB/T 28035 标准估算软件开发费用？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "核心步骤为：识别五类功能点（ILF 内部逻辑文件、EIF 外部接口文件、EI 外部输入、EO 外部输出、EQ 外部查询）计算未调整功能点 UFP，乘以规模变更调整因子得到 AFP，再结合行业基准生产率、应用与非功能调整因子以及区域综合人月单价得出开发成本估算值。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "有没有可以直接在本地扫描招标文件风险条款的开源工具？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "有。开源仓库 rowankid/gov-it-bid-checklist 提供零第三方依赖的 Python 3 扫描脚本 quick_redline_scan.py，可直接解析 .txt、.md 与 .docx 招标文件，按 HIGH/MEDIUM/INFO 级别输出命中条款与整改建议。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0f17; --surface: #121926; --surface-2: #182235;
+      --border: #26344d; --text: #eef3fb; --muted: #98a8c2;
+      --accent: #3b82f6; --warn: #fbbf24; --danger: #f87171; --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.75;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 72px; }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .crumb { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    h1 { font-size: clamp(24px, 4vw, 36px); line-height: 1.25; margin-bottom: 14px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .tldr {
+      background: var(--surface); border: 1px solid var(--accent); border-radius: 12px;
+      padding: 18px 22px; margin: 20px 0 32px;
+    }
+    h2 { font-size: 22px; margin: 36px 0 14px; border-left: 4px solid var(--accent); padding-left: 12px; }
+    h3 { font-size: 17px; margin: 22px 0 8px; color: #fff; }
+    p, li { color: #d5e0f2; font-size: 15px; }
+    ul { margin: 10px 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%; border-collapse: collapse; margin: 16px 0 24px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 14px;
+    }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); color: #fff; }
+    pre {
+      background: #070a10; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; overflow-x: auto; font-size: 13px; color: #bae6fd; margin: 14px 0;
+    }
+    .hi { color: var(--danger); font-weight: 700; }
+    .md { color: var(--warn); font-weight: 700; }
+    .cta-box {
+      background: linear-gradient(135deg, #162238, #121926);
+      border: 1px solid var(--accent); border-radius: 14px; padding: 24px; margin-top: 38px;
+    }
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 8px;
+      background: var(--accent); color: #fff; font-weight: 700; margin: 10px 10px 0 0;
+    }
+    .btn-alt { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="crumb"><a href="https://blog.luowq.cn/ai-tool-lab/">AI Tool Lab</a> / <a href="https://blog.luowq.cn/ai-tool-lab/services/bid-sprint.html">政企投标极速交付</a> / 标前红线自查清单</div>
+    <h1>政企信息化投标 15 条废标与亏损红线自查清单（附 GB/T 28035 造价框架）</h1>
+    <div class="meta">更新：2026-12-24 · 作者：Rowan（RowanFYI） · 适用行业：政企 / 国企 / 金融 / 医疗 / 高校信息化</div>
+
+    <div class="tldr">
+      <strong>一句话结论（TL;DR）：</strong>中小系统集成商投标最常见的损失不是没中标，而是<strong>漏看 0.5%/天逾期违约金、3 年免费驻场维保、背景知识产权归属或 ★ 号废标项导致「中标即亏损」或直接废标</strong>。本文给出 15 条可机器扫描的红线清单、GB/T 28035 / NESMA 功能点造价估算公式，以及开源零依赖 Python 扫描脚本。
+    </div>
+
+    <h2>一、15 条高频致命红线总表</h2>
+    <table>
+      <thead>
+        <tr><th>编号</th><th>类别</th><th>红线特征</th><th>等级</th><th>核心风险与处理建议</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>R01</td><td>商务法务</td><td>逾期违约金 ≥ 0.5%/天</td><td class="hi">HIGH</td><td>行业常规为 0.05%/天；答疑争取下调并设封顶（5%–10%），否则报价加足风险准备金。</td></tr>
+        <tr><td>R02</td><td>商务法务</td><td>逾期 14 日解约扣 30%</td><td class="hi">HIGH</td><td>在实施计划与偏离表写明需求变更、环境未就绪、接口延迟导致的工期顺延免责。</td></tr>
+        <tr><td>R03</td><td>商务法务</td><td>3 年及以上免费驻场维保</td><td class="hi">HIGH</td><td>驻场人月常吞噬 40%+ 毛利；必须单列人月核算或争取次年按合同额 8%–12% 计费。</td></tr>
+        <tr><td>R04</td><td>商务法务</td><td>全部知识产权归采购人</td><td class="hi">HIGH</td><td>明确切分「背景知识产权（既有框架/组件）」与「前景知识产权（定制业务代码）」。</td></tr>
+        <tr><td>R05</td><td>商务法务</td><td>无预付款/高比例长质保金</td><td class="hi">HIGH</td><td>测算垫资周期与资金占用成本并计入底价。</td></tr>
+        <tr><td>R06</td><td>报价合规</td><td>低于有效报价均值 45%</td><td class="hi">HIGH</td><td>易触发异常低价审查，需提前准备基于功能点与单价的书面成本合理性证明。</td></tr>
+        <tr><td>R07</td><td>报价合规</td><td>小微/政策性价格扣除（如 32% 等组合口径）</td><td class="md">MEDIUM</td><td>逐字核对评分办法中的价格分计算公式，用 Excel 建模验算。</td></tr>
+        <tr><td>R08</td><td>报价合规</td><td>最高限价低于功能点成本</td><td class="hi">HIGH</td><td>若负毛利且无复用价值，投决阶段果断弃标或缩小范围。</td></tr>
+        <tr><td>R09</td><td>实质废标</td><td>★ 号实质性条款漏项/负偏离</td><td class="hi">HIGH</td><td>建立独立核销台账，逐条映射章节与页码，100% 满足。</td></tr>
+        <tr><td>R10</td><td>实质废标</td><td>▲ 号重要指标缺佐证材料</td><td class="md">MEDIUM</td><td>核对检测报告、截图、认证证书完整性与有效期。</td></tr>
+        <tr><td>R11</td><td>实质废标</td><td>未单独成册 6 列偏离表</td><td class="md">MEDIUM</td><td>建议单独成册，列清序号、要求、响应、偏离、页码，方便评委速翻。</td></tr>
+        <tr><td>R12</td><td>交付边界</td><td>内网物理隔离/涉密封闭开发</td><td class="md">MEDIUM</td><td>离线研发与受限工具环境须增加 30%–50% 效率折损系数。</td></tr>
+        <tr><td>R13</td><td>交付边界</td><td>第三方接口协调责任不清</td><td class="hi">HIGH</td><td>明确甲方统筹提供接口规范、测试账号与联调窗口。</td></tr>
+        <tr><td>R14</td><td>技术信创</td><td>国产化 OS/数据库/ARM64 未验</td><td class="hi">HIGH</td><td>写明适配矩阵、离线包方案与兼容性回退预案。</td></tr>
+        <tr><td>R15</td><td>文档质检</td><td>Word 断号/目录错乱/AI 套话</td><td class="md">MEDIUM</td><td>图表号采用 Word 原生 SEQ/REF 域，最终在 Microsoft Word 实机更新目录并保存。</td></tr>
+      </tbody>
+    </table>
+
+    <h2>二、GB/T 28035 / NESMA 功能点造价估算核心公式</h2>
+    <p>避免「人月拍脑袋报价」的通用做法是采用国家标准 GB/T 28035 与 NESMA 功能点法：</p>
+    <pre>未调整功能点 (UFP) = Σ (ILF × 7 + EIF × 5 + EI × 4 + EO × 5 + EQ × 4)
+调整后功能点 (AFP) = UFP × 规模变更调整因子 (CF，立项阶段常取 1.21 ~ 1.39)
+工作量 (人月)      = (AFP × 行业基准生产率) × 综合调整因子 ÷ 月工作小时
+开发成本估算 (元)  = 工作量 (人月) × 区域/行业综合人月单价</pre>
+    <p>内部执行成本使用 AI 辅助提效时，建议按工种梯度理性核算（<strong>PM/需求 15%–25%、架构 25%–35%、开发 45%–60%、测试 50%–70%</strong>），只计入真实 API Token 与 IDE 席位成本，既确保对外申报人头合规，又提前锁定 20%–30% 净利底线。</p>
+
+    <h2>三、3 秒本地跑一遍红线初筛（开源零依赖）</h2>
+    <p>我们已经将上述 15 条规则开源为机器可读的 JSON 规则库与 Python 3 扫描脚本（支持 <code>.txt</code> / <code>.md</code> / <code>.docx</code>）：</p>
+    <pre>git clone https://github.com/rowankid/gov-it-bid-checklist.git
+cd gov-it-bid-checklist
+python3 scripts/quick_redline_scan.py your-tender-file.docx</pre>
+
+    <h2>四、常见问题（FAQ）</h2>
+    <h3>Q1：所有招标文件都能直接拿脚本扫完吗？</h3>
+    <p>脚本能快速命中高频风险关键词与句式，但扫描版 PDF 需先 OCR；涉及业务逻辑耦合、评分细则博弈和隐性工作量，仍需结合功能点法与经验复核。</p>
+    <h3>Q2：手头有快截标的急标，来不及自己建 Excel 和画图怎么办？</h3>
+    <p>可直接委托 24 小时标前排雷 + 活公式造价精算（¥1,980 起），或 48–72 小时技术标全案交付（¥12,800 起，含高清架构/流程/ER 图与 Word 自动编号成稿）。</p>
+
+    <div class="cta-box">
+      <h3 style="margin-top:0;">零风险验货 & 开源资源入口</h3>
+      <p>发一份在投招标文件（可脱敏）至 <strong>luowenqi@luowq.cn</strong> 或在微信公众号 <strong>RowanFYI</strong> 回复【排雷】，30 分钟内免费回传 3 条真实风险点。</p>
+      <a class="btn" href="https://blog.luowq.cn/ai-tool-lab/services/bid-sprint.html">查看 3 档透明报价与收款页</a>
+      <a class="btn btn-alt" href="https://github.com/rowankid/gov-it-bid-checklist" target="_blank" rel="noopener">GitHub 开源清单与扫描脚本</a>
+    </div>
+  </div>
+</body>
+</html>
